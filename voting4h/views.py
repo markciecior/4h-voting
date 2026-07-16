@@ -119,7 +119,7 @@ def results(request):
     return render(
         request,
         "voting4h/results.html",
-        {"results": sorted(results.items(), reverse=True)},
+        {"results": sorted(results.items(), key=lambda item: item[1], reverse=True)},
     )
 
 

@@ -11,7 +11,7 @@ repos:
     -   id: check-added-large-files
     -   id: check-merge-conflict
 -   repo: https://github.com/adamchainz/django-upgrade
-    rev: "1.22.1"  # replace with latest tag on GitHub
+    rev: "1.31.1"  # replace with latest tag on GitHub
     hooks:
     -   id: django-upgrade
         args: [--target-version, "6.0"]   # Replace with Django version
