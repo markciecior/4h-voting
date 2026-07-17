@@ -40,7 +40,7 @@ def index(request):
         ballot_form = BallotForm()
         user_agent = request.headers.get("user-agent", "")
         if request.user.userprofile.user_agent != user_agent:
-            request.user.userprofile.user_agent = user_agent
+            request.user.userprofile.set_user_agent(user_agent)
             request.user.userprofile.save()
         ip_address = request.headers.get(
             "x-forwarded-for", request.META.get("REMOTE_ADDR")

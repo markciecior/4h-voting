@@ -2,8 +2,14 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from ua_parser import parse as parse_user_agent
 
 User = get_user_model()
+
+
+def _version_string(component):
+    parts = [p for p in (component.major, component.minor, component.patch) if p]
+    return ".".join(parts)
 
 
 class Show(models.Model):
@@ -77,11 +83,29 @@ class UserProfile(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     date_joined = models.DateTimeField(auto_now_add=True)
-    user_agent = models.CharField(max_length=255, blank=True, null=True)
+    user_agent = models.TextField(blank=True, null=True)
     ip_address = models.GenericIPAddressField(blank=True, null=True)
+    browser = models.CharField(max_length=100, blank=True, null=True)
+    browser_version = models.CharField(max_length=50, blank=True, null=True)
+    os = models.CharField(max_length=100, blank=True, null=True)
+    os_version = models.CharField(max_length=50, blank=True, null=True)
+    device = models.CharField(max_length=100, blank=True, null=True)
 
     def __str__(self):
         return self.user.username
+
+    def set_user_agent(self, user_agent):
+        """Store the raw User-Agent header and its parsed browser/OS/device fields."""
+        self.user_agent = user_agent
+        parsed = parse_user_agent(user_agent) if user_agent else None
+        ua = parsed.user_agent if parsed else None
+        os_ = parsed.os if parsed else None
+        device = parsed.device if parsed else None
+        self.browser = ua.family if ua else ""
+        self.browser_version = _version_string(ua) if ua else ""
+        self.os = os_.family if os_ else ""
+        self.os_version = _version_string(os_) if os_ else ""
+        self.device = device.family if device else ""
 
 
 @receiver(post_save, sender=User)
