@@ -45,6 +45,11 @@ def index(request):
         ip_address = request.headers.get(
             "x-forwarded-for", request.META.get("REMOTE_ADDR")
         )
+        if ip_address:
+            # X-Forwarded-For may be a comma-separated chain when multiple
+            # proxies are involved (e.g. TLS-terminating nginx -> app nginx);
+            # the first entry is the original client.
+            ip_address = ip_address.split(",")[0].strip()
         if request.user.userprofile.ip_address != ip_address:
             request.user.userprofile.ip_address = ip_address
             request.user.userprofile.save()
