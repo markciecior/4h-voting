@@ -64,8 +64,17 @@ class ManualBallotAdmin(admin.ModelAdmin):
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ["user", "date_joined", "user_agent", "ip_address"]
-    list_filter = ["date_joined"]
+    list_display = [
+        "user",
+        "date_joined",
+        "ip_address",
+        "browser",
+        "browser_version",
+        "os",
+        "os_version",
+        "device",
+    ]
+    list_filter = ["date_joined", "browser", "os", "device"]
 
 
 @admin.register(Show)
