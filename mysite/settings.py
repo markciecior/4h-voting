@@ -29,6 +29,7 @@ DEBUG = config("DEBUG", cast=bool, default=False)
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", cast=Csv())
 
 USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
@@ -127,7 +128,7 @@ STATIC_ROOT = "/srv/static/"
 
 EMAIL_HOST = "smtp.google.com"
 SERVER_EMAIL = "Pets-JoCo4H@markciecior.com"
-ADMINS = [("Mark", "mark@markciecior.com")]
+ADMINS = ["mark@markciecior.com"]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://joco4h.org",
@@ -142,5 +143,3 @@ CSRF_TRUSTED_ORIGINS = [
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
-
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
