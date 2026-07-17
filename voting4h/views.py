@@ -4,12 +4,11 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.db.models import Count
 from .forms import BallotForm, ManualBallotForm
-from .models import Pet, Ballot, ManualBallot, Show
+from .models import Pet, Ballot, ManualBallot
 from django_thumbmark.decorators import login_required_thumbmark
 
 import altair as alt
 import pandas as pd
-from datetime import datetime, timedelta
 
 
 @login_required_thumbmark

@@ -17,23 +17,14 @@ python3 manage.py collectstatic --noinput
 
 touch /srv/logs/gunicorn-error.log
 touch /srv/logs/gunicorn-access.log
-touch /srv/logs/nginx-error.log
-touch /srv/logs/nginx-access.log
 touch /srv/logs/django.log
 chmod +w /srv/logs/*.log
-
-#Nginx won't run until it can put its pid file in this directory
-mkdir -p /run/nginx/
 
 #Gunicorn is the WSGI server that calls the Django python code
 echo Starting Gunicorn
 exec gunicorn mysite.wsgi:application \
-        --bind unix:/srv/django_app.sock \
+        --bind 0.0.0.0:8000 \
         --workers 3 \
         --log-level=info \
         --log-file=/srv/logs/gunicorn-error.log \
-        --access-logfile=/srv/logs/gunicorn-access.log &
-
-#Nginx is the web server that serves the static content directly, and sends the dynamic requests to Gunicorn
-echo Starting nginx
-exec /usr/sbin/nginx -c /etc/nginx/nginx.conf
+        --access-logfile=/srv/logs/gunicorn-access.log

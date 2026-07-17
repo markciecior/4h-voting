@@ -283,14 +283,14 @@ wheels = [
 
 [[package]]
 name = "django-thumbmark"
-version = "0.2"
+version = "0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/7b/7de49386a9720280e831e73dccaf87fac9c9aa77b44a1a83b1b06cd98e99/django_thumbmark-0.2.tar.gz", hash = "sha256:d3165ecbade5027116a88cb7b437a4d42683fc6f06ca7ae964650788b94fdf4d", size = 20869, upload-time = "2024-11-21T19:26:19.457Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/7f/8c2a125a30dc3c8a0e46ebb5ca251437b097a1fd63347e8fb0d234871f3b/django_thumbmark-0.3.tar.gz", hash = "sha256:f6fc6e65148b78df4cc137a4101c8782daf1342aa7c06105bbf7d45111552c34", size = 12204, upload-time = "2026-07-17T17:04:29.399Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/42/d62bc69b33359d0287a8e710a01c27e1bf99fdfac7977b809960da354651/django_thumbmark-0.2-py3-none-any.whl", hash = "sha256:5ec443cf6dbf949ac966822a8e09f84d1d658446e3ec311a74933bd6f051da20", size = 19536, upload-time = "2024-11-21T19:26:17.693Z" },
+    { url = "https://files.pythonhosted.org/packages/37/2e/56ad6bf78b8fcf6475f7797b64705e8e6411e6264a80f36210587fa498e3/django_thumbmark-0.3-py3-none-any.whl", hash = "sha256:8634657ca0705cfe8c3eb58dc27c917b1f614a6476e5a336387315c75c506568", size = 9535, upload-time = "2026-07-17T17:04:28.178Z" },
 ]
 
 [[package]]
@@ -1287,7 +1287,7 @@ requires-dist = [
     { name = "asgiref", specifier = ">=3.9.0" },
     { name = "attrs", specifier = ">=25.3.0" },
     { name = "django", specifier = ">=6.0" },
-    { name = "django-thumbmark", specifier = ">=0.2" },
+    { name = "django-thumbmark", specifier = ">=0.3" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "jsonschema", specifier = ">=4.24.0" },
