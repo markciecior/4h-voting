@@ -8,19 +8,35 @@ services:
       - type: volume
         source: postgres_volume
         target: /var/lib/postgresql
-  web:
+  django:
     restart: always
-    image: mciecior/voting4h:latest
+    image: mciecior/voting4h:django-latest
     env_file: .env-docker
     command: ["/docker-entrypoint.sh"]
     volumes:
       - type: volume
         source: logs_volume
         target: /srv/logs
+      - type: volume
+        source: static_volume
+        target: /srv/static
+    expose:
+      - "8000"
+    depends_on:
+      - db
+  nginx:
+    restart: always
+    image: mciecior/voting4h:nginx-latest
+    volumes:
+      - type: volume
+        source: static_volume
+        target: /srv/static
+        read_only: true
     ports:
       - "8001:80"
     depends_on:
-      - db
+      - django
 volumes:
   postgres_volume:
   logs_volume:
+  static_volume:
