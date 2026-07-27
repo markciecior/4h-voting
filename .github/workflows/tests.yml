@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    name: Django tests (incl. browser E2E)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18.4-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: voting4h_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      SECRET_KEY: ci-test-secret-key
+      ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: voting4h_test
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_HOST: localhost
+      DB_SSLMODE: disable
+      # Playwright's sync API leaves an event loop registered on the
+      # thread, which trips Django's async-safety check even though the
+      # ORM calls here aren't actually running inside it.
+      DJANGO_ALLOW_ASYNC_UNSAFE: "true"
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install dependencies
+        run: uv sync --no-dev --group test
+
+      - name: Install Playwright browsers
+        run: uv run playwright install --with-deps chromium webkit
+
+      - name: Run Django tests
+        run: uv run python manage.py test
