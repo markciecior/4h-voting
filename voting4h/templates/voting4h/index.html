@@ -24,9 +24,9 @@
                                id="pet_{{ pet.pk }}" value="{{ pet.pk }}"
                                {% if ballot_form.vote_people_choice.value|stringformat:"s" == pet.pk|stringformat:"s" %}checked{% endif %}>
                       </td>
-                      <td><label class="stretched-link text-body text-decoration-none" for="pet_{{ pet.pk }}">{{ pet.name }}</label></td>
-                      <td>{{ pet.breed }}</td>
-                      <td>{{ pet.owner }}</td>
+                      <td><label class="d-block text-body text-decoration-none" for="pet_{{ pet.pk }}">{{ pet.name }}</label></td>
+                      <td><label class="d-block text-body text-decoration-none" for="pet_{{ pet.pk }}">{{ pet.breed }}</label></td>
+                      <td><label class="d-block text-body text-decoration-none" for="pet_{{ pet.pk }}">{{ pet.owner }}</label></td>
                     </tr>
                     {% endfor %}
                   </tbody>
